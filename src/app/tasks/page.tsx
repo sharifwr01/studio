@@ -1,15 +1,9 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { tasksByStatus } from "@/lib/data"
-import { PlusCircle, MoreVertical } from "lucide-react"
+import { PlusCircle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-
-const statusStyles: { [key: string]: string } = {
-  "To Do": "bg-blue-500",
-  "In Progress": "bg-yellow-500",
-  "Done": "bg-green-500",
-}
 
 export default function TasksPage() {
   const statuses = ["To Do", "In Progress", "Done"]
@@ -32,7 +26,6 @@ export default function TasksPage() {
         {statuses.map(status => (
           <div key={status} className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className={`h-2 w-2 rounded-full ${statusStyles[status]}`} />
               <h2 className="font-semibold font-headline">{status}</h2>
               <span className="text-sm text-muted-foreground">({tasksByStatus[status as keyof typeof tasksByStatus].length})</span>
             </div>
