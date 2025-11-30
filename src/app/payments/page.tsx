@@ -44,7 +44,7 @@ export default function PaymentsPage() {
                 <TableCell className="hidden sm:table-cell">{payment.period}</TableCell>
                 <TableCell>${payment.amount.toFixed(2)}</TableCell>
                 <TableCell className="text-center">
-                  <Badge variant={payment.status === "Paid" ? "default" : "destructive"} className="bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400 data-[status=unpaid]:bg-red-500/20 data-[status=unpaid]:text-red-700 dark:data-[status=unpaid]:bg-red-500/10 dark:data-[status=unpaid]:text-red-400" data-status={payment.status.toLowerCase()}>
+                  <Badge variant={payment.status === "Paid" ? "default" : "destructive"}>
                     {payment.status}
                   </Badge>
                 </TableCell>

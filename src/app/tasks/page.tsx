@@ -5,7 +5,7 @@ import { PlusCircle, MoreVertical } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
-const statusStyles = {
+const statusStyles: { [key: string]: string } = {
   "To Do": "bg-blue-500",
   "In Progress": "bg-yellow-500",
   "Done": "bg-green-500",
@@ -32,7 +32,7 @@ export default function TasksPage() {
         {statuses.map(status => (
           <div key={status} className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className={`h-2 w-2 rounded-full ${statusStyles[status as keyof typeof statusStyles]}`} />
+              <div className={`h-2 w-2 rounded-full ${statusStyles[status]}`} />
               <h2 className="font-semibold font-headline">{status}</h2>
               <span className="text-sm text-muted-foreground">({tasksByStatus[status as keyof typeof tasksByStatus].length})</span>
             </div>
@@ -41,7 +41,7 @@ export default function TasksPage() {
                 <Card key={task.id}>
                   <CardHeader className="flex flex-row items-start justify-between pb-2">
                     <CardTitle className="text-base">{task.title}</CardTitle>
-                     <Badge variant={task.priority === "High" ? "destructive" : task.priority === "Medium" ? "secondary" : "outline"} className="capitalize">{task.priority}</Badge>
+                     <Badge variant={task.priority === "High" ? "destructive" : task.priority === "Medium" ? "secondary" : "outline"}>{task.priority}</Badge>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">{task.description}</p>
